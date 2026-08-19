@@ -345,11 +345,10 @@ module Make(Config:Config)(T:Builder.S)
          `res` is the current dumper accumulator. *)
       let check_dump all_chan check es mk_info mk_name mk_scope res =
         try
+          let es = T.E.resolve_edges es |> normalise in
           T.E.varatom es
             (fun es res ->
-              (* `T.E.resolve_edges` is the edge-level step: normalize the
-                 expanded edge list before logging and cycle construction. *)
-              let es = T.E.resolve_edges es |> normalise in
+              let es = T.E.resolve_edges es in
               let res =
                 if Config.canonical_only then begin
                   let seen,sigs = have_seen res.sigs es in
