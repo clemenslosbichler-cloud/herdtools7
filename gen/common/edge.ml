@@ -136,7 +136,7 @@ module type S = sig
   val resolve_edges : edge list -> edge list
 
 (* Atomic variation over yet unspecified atoms *)
-  val varatom : edge list -> edge list list
+  val varatom : edge list -> (edge list -> 'a -> 'a) -> 'a -> 'a
 
 (* Possible interpretation of edge sequence as an edge *)
   val compact_sequence : edge list -> edge list -> edge -> edge -> edge list list
@@ -989,9 +989,9 @@ let fold_tedges f r =
 
 
 
-  let varatom es =
+  let varatom es f r =
     let rec var_rec ves es k = match es with
-    | [] -> List.rev ves::k
+    | [] -> f (List.rev ves) k
     | e::es ->
         var_fence e
           (fun e k -> match e.a1 with
@@ -1006,7 +1006,7 @@ let fold_tedges f r =
               | Irr ->  assert false (* resolved at this step *)
               end)
           k in
-    var_rec [] es []
+    var_rec [] es r
 
 
 (* compact *)

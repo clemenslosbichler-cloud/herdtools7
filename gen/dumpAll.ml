@@ -346,8 +346,7 @@ module Make(Config:Config)(T:Builder.S)
       let check_dump all_chan check es mk_info mk_name mk_scope res =
         try
           T.E.varatom es
-          |> List.fold_left
-            (fun res es ->
+            (fun es res ->
               (* `T.E.resolve_edges` is the edge-level step: normalize the
                  expanded edge list before logging and cycle construction. *)
               let es = T.E.resolve_edges es |> normalise in
